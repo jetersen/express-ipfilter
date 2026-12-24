@@ -29,7 +29,6 @@ Allowing certain IP addresses, while denying all other IPs:
 
 ```javascript
 // Init dependencies
-// Init dependencies
 const express = require('express')
 const ipfilter = require('express-ipfilter').IpFilter
 
@@ -77,26 +76,6 @@ app.use(ipfilter(ips, { mode: 'allow' }))
 module.exports = app
 ```
 
-Using wildcard ip ranges and nginx forwarding:
-
-```javascript
-let allowlist_ips = ['10.1.*.*', '123.??.34.8*'] // matches '10.1.76.32' and '123.77.34.89'
-
-let clientIp = function (req, res) {
-  return req.headers['x-forwarded-for']
-    ? req.headers['x-forwarded-for'].split(',')[0]
-    : ''
-}
-
-app.use(
-  ipFilter({
-    detectIp: clientIp,
-    forbidden: 'You are not authorized to access this page.',
-    filter: allowlist_ips,
-  }),
-)
-```
-
 ## Error Handling
 
 When an IP is denied, an IpDeniedError will be thrown by the middleware. If you do not handle the error, it will cause your app to crash due to an unhandled exception. Here is an example of how to handle the error, which can also be found in the example app:
@@ -128,9 +107,13 @@ You will need to require the `IpDeniedError` type in order to handle it.
 | mode       | whether to _deny_ or _allow_ to the IPs provided                                                                                                       | string                                   | deny               |
 | log        | console log actions                                                                                                                                    | boolean                                  | true               |
 | logLevel   | level of logging (_all_,_deny_,_allow_)                                                                                                                | string                                   | all                |
-| excluding  | routes that should be excluded from ip filtering                                                                                                       | array                                    | []                 |
+| excluding  | routes (path strings or `RegExp`) excluded from IP filtering; matched against the normalized request pathname (excluding query strings)                | array                                    | []                 |
 | detectIp   | define a custom function that takes an Express request object and returns an IP address to test against                                                | function                                 | built-in detection |
 | trustProxy | This setting is implemented using the proxy-addr package. Check the [documentation](https://www.npmjs.com/package/proxy-addr) for the trust parameter. | boolean, array, string, number, function | false              |
+
+> **IPv4-mapped IPv6 addresses**
+>
+> IPv4-mapped IPv6 addresses (`::ffff:0:0/96`, such as `::ffff:127.0.0.1` on Node's default dual-stack `listen()`) are automatically normalized to their embedded IPv4 address when matching explicit IPs, CIDR blocks, and IP ranges.
 
 > A note on detectIp
 
@@ -138,11 +121,7 @@ If you need to parse an IP address in a way that is not supported by default, yo
 
 ```javascript
 const customDetection = (req) => {
-  var ipAddress
-
-  ipAddress = req.connection.remoteAddress.replace(/\//g, '.')
-
-  return ipAddress
+  return req.socket.remoteAddress.replace(/\//g, '.')
 }
 
 ipfilter(ips, { detectIp: customDetection })

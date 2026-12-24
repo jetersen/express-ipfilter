@@ -13,7 +13,7 @@ export interface IpCallback {
 
 export interface IpFilterOptions {
   detectIp?: (request: express.Request) => Ip;
-  excluding?: Route[];
+  excluding?: Array<Route | RegExp>;
   log?: boolean;
   logLevel?: 'all' | 'deny' | 'allow';
   logF?: (message: string) => void;
@@ -29,6 +29,7 @@ export function IpFilter(
 
 export class IpDeniedError extends Error {
   status: number;
+  statusCode: number;
   extra: { ip: Ip };
   constructor(
     message: string,

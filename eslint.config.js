@@ -35,7 +35,7 @@ module.exports = [
     rules: {
       'prettier/prettier': 'warn',
       'no-console': 'off',
-      'no-unused-vars': 'warn',
+      'no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
       'no-var': 'warn',
       'no-use-before-define': 'warn',
       'prefer-arrow-callback': 'warn',
