@@ -5,14 +5,14 @@ tag-template: 'v$RESOLVED_VERSION'
 
 # Emoji reference: https://gitmoji.carloscuesta.me/
 categories:
-  - title: ":boom: Breaking changes"
+  - title: ':boom: Breaking changes'
     labels:
       - breaking
-  - title: ":fire: Removed"
+  - title: ':fire: Removed'
     label: removed
   - title: ⚠️ Deprecated
     label: deprecated
-  - title: ":sparkles: New features and improvements"
+  - title: ':sparkles: New features and improvements'
     labels:
       - enhancement
   - title: 🐛 Bug Fixes
