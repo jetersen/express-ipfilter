@@ -1,0 +1,8 @@
+# Normalize line endings to LF for text files (Git stores text as UTF-8 natively)
+* text=auto eol=lf
+
+# Binary files
+*.ico binary
+
+# Exclude example app from GitHub repository language statistics
+example/** linguist-documentation
