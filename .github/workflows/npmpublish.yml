@@ -6,20 +6,21 @@ on:
       - 'v*'
 
 permissions:
-  id-token: write  # Required for OIDC
-  contents: read
+  id-token: write # Required for OIDC
+  contents: write
+  pull-requests: read
 
 jobs:
   publish-npm:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org/
           cache: npm
-      - run: npm install
+      - run: npm ci
       - run: npm test
       - run: npm publish
 
@@ -31,7 +32,7 @@ jobs:
           echo "tag=${tag}" >> $GITHUB_OUTPUT
           echo "version=${version}" >> $GITHUB_OUTPUT
 
-      - uses: release-drafter/release-drafter@v5
+      - uses: release-drafter/release-drafter@v8
         with:
           version: ${{ steps.version.outputs.version }}
           publish: true
