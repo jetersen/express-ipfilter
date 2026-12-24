@@ -1173,8 +1173,24 @@ describe('excluding route pathname matching', () => {
       checkError(ipfilter, makeReq('/healthcheck'), done)
     })
 
-    it('should deny path traversal attempting to bypass via excluded prefix', (done) => {
-      checkError(ipfilter, makeReq('/health/../admin'), done)
+    it('should deny path traversal attempting to bypass via dot segments', (done) => {
+      checkError(ipfilter, makeReq('/health/../admin'), () => {
+        checkError(ipfilter, makeReq('/admin/../health'), () => {
+          checkError(ipfilter, makeReq('/admin/./../health'), () => {
+            checkError(ipfilter, makeReq('/health/.'), () => {
+              checkError(ipfilter, makeReq('/health/..'), () => {
+                checkError(ipfilter, makeReq('/health/%2e%2e/admin'), () => {
+                  checkError(ipfilter, makeReq('/health/..%2fadmin'), () => {
+                    checkError(ipfilter, makeReq('/health/..\\admin'), () => {
+                      checkError(ipfilter, makeReq('//health'), done)
+                    })
+                  })
+                })
+              })
+            })
+          })
+        })
+      })
     })
 
     it('should deny when req.url is undefined or empty', (done) => {
