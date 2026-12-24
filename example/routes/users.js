@@ -1,9 +1,9 @@
-const express = require('express')
-const router = express.Router()
+import { Router } from 'express'
 
-/* GET users listing. */
-router.get('/', (req, res) => {
+const router = Router()
+
+router.get('/', (_req, res) => {
   res.send('respond with a resource')
 })
 
-module.exports = router
+export default router

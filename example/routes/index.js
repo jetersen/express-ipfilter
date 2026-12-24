@@ -1,9 +1,9 @@
-const express = require('express')
-const router = express.Router()
+import { Router } from 'express'
 
-/* GET home page. */
-router.get('/', (req, res) => {
+const router = Router()
+
+router.get('/', (_req, res) => {
   res.render('index', { title: 'Express' })
 })
 
-module.exports = router
+export default router
