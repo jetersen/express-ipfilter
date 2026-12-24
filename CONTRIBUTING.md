@@ -21,8 +21,8 @@ We may suggest some changes or improvements or alternatives.
 
 Some things that will increase the chance that your pull request is accepted:
 
-* Write tests.
-* Write a [good commit message][commit].
+- Write tests.
+- Write a [good commit message][commit].
 
 [pr]: https://github.com/casz/express-ipfilter/compare/
 [commit]: http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html

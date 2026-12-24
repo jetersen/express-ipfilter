@@ -1,5 +1,7 @@
 node_modules
+dist/
 coverage/
+.vite-hooks/_
 .jshintrc
 npm-debug.log
 .idea/
